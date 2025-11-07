@@ -1,0 +1,80 @@
+<!DOCTYPE html> <html lang="no"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Kalender</title> <style> body { font-family: Arial, sans-serif; background-color: #e8f9f5; margin: 0; padding: 20px; }
+
+h1 {
+text-align: center;
+color: #a2fbae;
+}
+
+.calendar {
+display: grid;
+grid-template-columns: repeat(7, 1fr);
+gap: 10px;
+background-color: rgb(19, 235, 195);
+padding: 10px;
+border-radius: 10px;
+}
+
+.day {
+background-color: #ffb0b0;
+border-radius: 8px;
+padding: 10px;
+text-align: center;
+font-size: 16px;
+cursor: pointer;
+box-shadow: 2px 2px 9px #f4a8f3;
+}
+
+.day:hover {
+background-color: #9d93de;
+transform: scale(1.05);
+transition: 0.2s;
+}
+
+.day p {
+font-size: 12px;
+color: #960cb8;
+margin-top: 8px;
+}
+
+.header {
+display: grid;
+grid-template-columns: repeat(7, 1fr);
+text-align: center;
+font-weight: bold;
+margin-bottom: 10px;
+}
+
+.month-selector {
+text-align: center;
+margin-bottom: 20px;
+}
+
+.month-selector button {
+background-color: #b3d6d0;
+border: none;
+color: #f579f2;
+padding: 10px 20px;
+margin: 0 5px;
+border-radius: 6px;
+cursor: pointer;
+font-weight: bold;
+}
+
+.month-selector button:hover {
+background-color: #56ffe0;
+}
+</style>
+
+</head> <body> <h1>Interaktiv Kalender</h1> 
+<div class="month-selector"> 
+    <button id="prevMonth">Forrige</button> 
+    <span id="monthLabel"></span> 
+    <button id="nextMonth">Neste</button> 
+</div> <div class="header"> 
+    <div>Man</div> <div>Tir</div>
+     <div>Ons</div> <div>Tor</div> 
+     <div>Fre</div> <div>Lør</div> 
+     <div>Søn</div> </div>
+      <div class="calendar" id="calendar">
+      </div> 
+      <script> const calendar = document.getElementById("calendar"); const monthLabel = document.getElementById("monthLabel"); const now = new Date(); let currentMonth = now.getMonth(); let currentYear = now.getFullYear(); function renderCalendar(month, year) { calendar.innerHTML = ""; const monthName = new Date(year, month).toLocaleString("no-NO", { month: "long" }); monthLabel.textContent = `${monthName.charAt(0).toUpperCase() + monthName.slice(1)} ${year}`; const firstDay = new Date(year, month, 1).getDay() || 7; const daysInMonth = new Date(year, month + 1, 0).getDate(); for (let i = 1; i < firstDay; i++) { const empty = document.createElement("div"); calendar.appendChild(empty); } for (let day = 1; day <= daysInMonth; day++) { const dayDiv = document.createElement("div"); dayDiv.classList.add("day"); const dateKey = `${year}-${month + 1}-${day}`; const savedEvent = localStorage.getItem(dateKey); dayDiv.innerHTML = `<strong>${day}</strong>${savedEvent ? `<p>${savedEvent}</p>` : ""}`; dayDiv.addEventListener("click", () => { const event = prompt("Legg til hendelse for " + day + ". " + monthName + ":"); if (event) { localStorage.setItem(dateKey, event); renderCalendar(currentMonth, currentYear); } }); calendar.appendChild(dayDiv); } } document.getElementById("prevMonth").addEventListener("click", () => { currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; } renderCalendar(currentMonth, currentYear); }); document.getElementById("nextMonth").addEventListener("click", () => { currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; } renderCalendar(currentMonth, currentYear); }); renderCalendar(currentMonth, currentYear); </script> </body> </html>
